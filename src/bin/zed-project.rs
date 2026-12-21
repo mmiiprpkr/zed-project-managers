@@ -11,6 +11,15 @@ mod app {
 
     thread_local! { static PROJECTS: RefCell<Vec<Project>> = const { RefCell::new(Vec::new()) }; }
 
+    #[no_mangle]
+    pub unsafe extern "C" fn pm_icon_data(length: *mut usize) -> *const u8 {
+        static ICON: &[u8] = include_bytes!("../../native/AppIcon.icns");
+        if !length.is_null() {
+            *length = ICON.len();
+        }
+        ICON.as_ptr()
+    }
+
     fn registry() -> Result<PathBuf, String> {
         let home = env::var_os("HOME").ok_or("Cannot locate home directory")?;
         Ok(PathBuf::from(home).join(".local/share/zed-projects/projects.registry"))
@@ -111,6 +120,23 @@ mod app {
                         })?;
                     if !status.success() {
                         return Err(format!("Zed exited with {status}"));
+                    }
+                }
+                5 | 6 => {
+                    if !PathBuf::from(&path).is_dir() {
+                        return Err("Project folder no longer exists".into());
+                    }
+                    let app = if action == 5 {
+                        "Visual Studio Code"
+                    } else {
+                        "Terminal"
+                    };
+                    let status = Command::new("/usr/bin/open")
+                        .args(["-a", app, &path])
+                        .status()
+                        .map_err(|e| e.to_string())?;
+                    if !status.success() {
+                        return Err(format!("Could not open {app}. Make sure it is installed."));
                     }
                 }
                 _ => return Err("Unknown action".into()),

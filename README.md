@@ -29,7 +29,9 @@ You can move the built app to Applications and launch it from Finder or Spotligh
 - **Scan folder** finds Git repositories up to four levels deep.
 - **Add folder** saves any project folder.
 - Search by project name or path.
-- Select a row and click **Open in Zed**, or double-click the row.
+- Select a row and click the primary open button, or double-click the row. The default is Zed.
+- **⌘O** or the ellipsis opens the alternatives menu. Choose Zed, VS Code, or Terminal. Use **Default Open App** in that menu to change the primary opener.
+- **Rescan** searches your previously scanned folders for new Git projects.
 - **Remove** deletes the saved entry and keeps the folder on disk.
 
 Zed must be installed. The app looks for the Zed CLI in standard installation locations and on PATH. If it cannot find it, install the command-line launcher from Zed's command palette.
