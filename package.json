@@ -1,0 +1,35 @@
+{
+  "name": "rust-project-manager",
+  "displayName": "Rust Project Manager",
+  "description": "Save and open projects with a Rust-powered project registry.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "main": "./extension/extension.js",
+  "activationEvents": ["onView:rustProjects"],
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "cargo test",
+    "vscode:prepublish": "npm run build"
+  },
+  "contributes": {
+    "commands": [
+      { "command": "rustProjects.add", "title": "Project Manager: Add Folder" },
+      { "command": "rustProjects.current", "title": "Project Manager: Save Current Folder" },
+      { "command": "rustProjects.open", "title": "Project Manager: Open Project" },
+      { "command": "rustProjects.remove", "title": "Project Manager: Remove Project" },
+      { "command": "rustProjects.refresh", "title": "Project Manager: Refresh", "icon": "$(refresh)" }
+    ],
+    "views": { "explorer": [{ "id": "rustProjects", "name": "Projects" }] },
+    "menus": {
+      "view/title": [
+        { "command": "rustProjects.add", "when": "view == rustProjects", "group": "navigation" },
+        { "command": "rustProjects.refresh", "when": "view == rustProjects", "group": "navigation" }
+      ],
+      "view/item/context": [
+        { "command": "rustProjects.remove", "when": "view == rustProjects && viewItem == project" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,41 @@
+[
+  {
+    "label": "Project Manager: Scan current folder for Git projects",
+    "command": "zed-projects",
+    "args": [
+      "scan",
+      "$ZED_WORKTREE_ROOT"
+    ]
+  },
+  {
+    "label": "Project Manager: Save current project",
+    "command": "zed-projects",
+    "args": [
+      "save",
+      "$ZED_WORKTREE_ROOT"
+    ]
+  },
+  {
+    "label": "Project Manager: Open project",
+    "command": "zed-projects",
+    "args": [
+      "open"
+    ],
+    "target": "center"
+  },
+  {
+    "label": "Project Manager: List projects",
+    "command": "zed-projects",
+    "args": [
+      "list"
+    ]
+  },
+  {
+    "label": "Project Manager: Remove project",
+    "command": "zed-projects",
+    "args": [
+      "remove"
+    ],
+    "target": "center"
+  }
+]

@@ -1,0 +1,8 @@
+.vscode/**
+target/**
+src/**
+scripts/**
+Cargo.toml
+Cargo.lock
+.gitignore
+node_modules/**
